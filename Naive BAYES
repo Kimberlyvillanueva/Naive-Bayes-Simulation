@@ -1,0 +1,26 @@
+# Sample data
+emails = [
+    "Win a free iPhone now",
+    "Meeting at 3pm today",
+    "Congratulations you won a prize",
+    "Can we reschedule our class?",
+    "Claim your free reward",
+    "Let's study together"
+]
+
+labels = ["spam", "ham", "spam", "ham", "spam", "ham"]
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(
+    emails, labels, test_size=0.3, random_state=42
+)
+
+# Create pipeline (vectorizer + model)
+model = make_pipeline(CountVectorizer(), MultinomialNB())
+
+# Train model
+model.fit(X_train, y_train)
+
+# Test prediction
+print(model.predict(["You won a free prize"]))  # spam
+print(model.predict(["Let's meet at 5pm"]))      # ham
